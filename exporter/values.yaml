@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 NVIDIA Corporation
+# Merge these settings into an existing Workload Map exporter release.
+exporter:
+  kartaDefinitionSource:
+    enableExperimental: true
+    cluster:
+      enabled: true
+      include: [skypilot-kueue-workload-v1beta2]
+  metrics:
+    labelRules:
+      - name: skypilot_job_status
+        metrics: [dsx_workload_status]
+        sources: [workload]
+        expression: >-
+          object.apiVersion == "kueue.x-k8s.io/v1beta2" && object.kind == "Workload" &&
+          has(object.status) && has(object.status.conditions) &&
+          object.status.conditions.exists(c, c.type == "skypilot.co/JobFinished" && c.status == "True" && has(c.reason))
+          ? object.status.conditions.filter(c, c.type == "skypilot.co/JobFinished" && c.status == "True")[0].reason : ""
+      - name: skypilot_end_time
+        metrics: [dsx_workload_status]
+        sources: [workload]
+        expression: >-
+          object.apiVersion == "kueue.x-k8s.io/v1beta2" && object.kind == "Workload" &&
+          has(object.status) && has(object.status.conditions) &&
+          object.status.conditions.exists(c, c.type == "skypilot.co/JobFinished" && c.status == "True" && has(c.lastTransitionTime))
+          ? object.status.conditions.filter(c, c.type == "skypilot.co/JobFinished" && c.status == "True")[0].lastTransitionTime : ""

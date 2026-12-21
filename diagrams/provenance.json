@@ -1,0 +1,50 @@
+{
+  "retrieved_date": "2026-12-20",
+  "usage_notes": [
+    "These icons identify their respective projects. No sponsorship, endorsement or certification is implied.",
+    "Keep the original artwork, colors and proportions. Project software licenses do not establish rights to use trademarks.",
+    "Workload Map is identified in text."
+  ],
+  "assets": [
+    {
+      "project": "Kubernetes",
+      "filename": "kubernetes-icon-color.svg",
+      "commit": "4b6ce68638398f035f4879af9760d85e46265951",
+      "source_url": "https://github.com/cncf/artwork/blob/4b6ce68638398f035f4879af9760d85e46265951/projects/kubernetes/icon/color/kubernetes-icon-color.svg",
+      "raw_url": "https://raw.githubusercontent.com/cncf/artwork/4b6ce68638398f035f4879af9760d85e46265951/projects/kubernetes/icon/color/kubernetes-icon-color.svg",
+      "sha256": "ff5427cfeeff39e82834ab1b4fe3ed61fc08596225a17eed56adc04f7cc1f712",
+      "bytes": 9286,
+      "viewBox": "-0.17 0.08 230.10 223.35",
+      "modifications": "none",
+      "trademark_policy": "https://www.linuxfoundation.org/legal/trademark-usage",
+      "artwork_reference": "https://github.com/cncf/artwork/tree/main/projects/kubernetes",
+      "license_reference": "https://github.com/cncf/artwork/blob/4b6ce68638398f035f4879af9760d85e46265951/LICENSE.md"
+    },
+    {
+      "project": "Kueue",
+      "filename": "kueue.svg",
+      "commit": "bee9304a8aa9a83412b5d91516fdd3779ff1b331",
+      "source_url": "https://github.com/kubernetes-sigs/kueue/blob/bee9304a8aa9a83412b5d91516fdd3779ff1b331/site/static/images/logo.svg",
+      "raw_url": "https://raw.githubusercontent.com/kubernetes-sigs/kueue/bee9304a8aa9a83412b5d91516fdd3779ff1b331/site/static/images/logo.svg",
+      "sha256": "d893cfda8bd85fbf607e8d7437e71cf0913d3ba3ddabeadb4b429550a46122e8",
+      "bytes": 7840,
+      "viewBox": "0 0 500 500",
+      "modifications": "none",
+      "trademark_policy": "https://www.linuxfoundation.org/legal/trademark-usage",
+      "artwork_reference": "https://github.com/cncf/artwork/tree/main/projects/kubernetes/sub-projects/kueue",
+      "license_reference": "https://github.com/cncf/artwork/blob/4b6ce68638398f035f4879af9760d85e46265951/LICENSE.md"
+    },
+    {
+      "project": "SkyPilot",
+      "filename": "skypilot.svg",
+      "commit": "358c245e42eebe4ef8bc8ca7412ae2822c63ce02",
+      "source_url": "https://github.com/skypilot-org/skypilot/blob/358c245e42eebe4ef8bc8ca7412ae2822c63ce02/charts/skypilot/skypilot.svg",
+      "raw_url": "https://raw.githubusercontent.com/skypilot-org/skypilot/358c245e42eebe4ef8bc8ca7412ae2822c63ce02/charts/skypilot/skypilot.svg",
+      "sha256": "1a89ccde10cb58a7f91c4d7287f85faa8e891a305e5598ed72bb0e2d5db11bb8",
+      "bytes": 798,
+      "viewBox": "0 0 297 297",
+      "modifications": "none",
+      "usage_note": "The icon comes from the official SkyPilot Helm chart. No separate logo usage guidelines were identified in the source repository."
+    }
+  ]
+}

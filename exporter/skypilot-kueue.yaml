@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 NVIDIA Corporation
+# Based on Workload Map v0.4.0's Kueue Workload catalog definition.
+apiVersion: run.ai/v1alpha1
+kind: Karta
+metadata:
+  name: skypilot-kueue-workload-v1beta2
+spec:
+  experimental: true
+  structureDefinition:
+    rootComponent:
+      name: workload
+      kind:
+        group: kueue.x-k8s.io
+        version: v1beta2
+        kind: Workload
+      statusDefinition:
+        conditionsDefinition:
+          path: .status.conditions // []
+          typeFieldName: type
+          statusFieldName: status
+          messageFieldName: message
+          reasonFieldName: reason
+        statusMappings:
+          initializing:
+            - byConditions:
+                - type: Admitted
+                  status: "False"
+              byExpression:
+                expression: >-
+                  .spec.active != false and
+                  ((.status.conditions // []) | any((.type == "Finished" or .type == "skypilot.co/JobFinished") and .status == "True") | not)
+                expectedResult: "true"
+          running:
+            - byConditions:
+                - type: Admitted
+                  status: "True"
+                - type: PodsReady
+                  status: "True"
+              byExpression:
+                expression: >-
+                  .spec.active != false and
+                  ((.status.conditions // []) | any((.type == "Finished" or .type == "skypilot.co/JobFinished" or .type == "Evicted" or .type == "WaitingForReplacementPods") and .status == "True") | not)
+                expectedResult: "true"
+          completed:
+            - byConditions:
+                - type: skypilot.co/JobFinished
+                  status: "True"
+                  reason: Succeeded
+            - byConditions:
+                - type: Finished
+                  status: "True"
+                  reason: Succeeded
+              byExpression:
+                expression: '(.status.conditions // []) | any(.type == "skypilot.co/JobFinished" and .status == "True") | not'
+                expectedResult: "true"
+          failed:
+            - byConditions:
+                - type: skypilot.co/JobFinished
+                  status: "True"
+                  reason: Failed
+            - byConditions:
+                - type: Finished
+                  status: "True"
+                  reason: Failed
+              byExpression:
+                expression: '(.status.conditions // []) | any(.type == "skypilot.co/JobFinished" and .status == "True") | not'
+                expectedResult: "true"
+            - byConditions:
+                - type: Finished
+                  status: "True"
+                  reason: FailedToStart
+              byExpression:
+                expression: '(.status.conditions // []) | any(.type == "skypilot.co/JobFinished" and .status == "True") | not'
+                expectedResult: "true"
+          suspended:
+            - byExpression:
+                expression: >-
+                  .spec.active == false and
+                  ((.status.conditions // []) | any((.type == "Finished" or .type == "skypilot.co/JobFinished") and .status == "True") | not) and
+                  ((.status.conditions // []) | any(.type == "QuotaReserved" and .status == "True") | not)
+                expectedResult: "true"
+      suspendDefinition:
+        suspendActions:
+          - path: .spec.active
+            value: "false"
+        resumeActions:
+          - path: .spec.active
+            value: "true"
